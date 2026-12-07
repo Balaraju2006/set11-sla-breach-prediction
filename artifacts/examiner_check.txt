@@ -1,0 +1,11 @@
+Examiner simulation: independently generated unseen records (fresh seeds 1042/1043,
+never used in any training/validation/test split), scored with the frozen
+models/final_pipeline.joblib via python -m src.predict.
+
+V1-style unseen records (n=500, seed 1042):
+  macro F1 = 0.8095, accuracy = 0.8240
+V2-style flash-sale unseen records (n=300, seed 1043, a/c/d/e drawn U(0.25,1)):
+  macro F1 = 0.7515, accuracy = 0.7667
+
+Both are at or near the Bayes-optimal ceiling (~0.80 macro F1) implied by the
+generator's label noise N(0, 0.09^2) against the risk-score spread.
