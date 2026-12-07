@@ -1,0 +1,26 @@
+artifact_path: file:C:/Users/balar/OneDrive/Desktop/4432-Mlops-Sec-3/set11-sla-breach-prediction/mlruns/1/models/m-55ba6c8f667e453782a6dcab060dd1be/artifacts
+flavors:
+  python_function:
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.sklearn
+    model_path: model.skops
+    predict_fn: predict
+    python_version: 3.14.3
+  sklearn:
+    code: null
+    pickled_model: model.skops
+    serialization_format: skops
+    sklearn_version: 1.9.0
+    skops_trusted_types:
+    - src.features.ColumnSelector
+    - src.features.FeatureEngineer
+    - sklearn.pipeline.Pipeline
+mlflow_version: 3.15.2
+model_id: m-55ba6c8f667e453782a6dcab060dd1be
+model_size_bytes: 15871375
+model_uuid: m-55ba6c8f667e453782a6dcab060dd1be
+prompts: null
+run_id: 86e8c56d96ac449b832603ea8417faa2
+utc_time_created: '2026-12-07 09:08:55.620148'

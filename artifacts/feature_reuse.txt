@@ -1,0 +1,8 @@
+Training-time feature matrix : (480, 12)
+Inference-time recompute    : (480, 12)
+Identical (atol=1e-9)       : True
+
+New (V2 test) records transformed through the SAME pipeline: (5, 12)
+Fresh refit reproduces scaler statistics: True
+
+Conclusion: the feature file/transformer is reused verbatim for training and inference; transformations are identical.

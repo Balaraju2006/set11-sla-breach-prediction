@@ -1,0 +1,13 @@
+GET /health -> 200 {'status': 'healthy', 'model': 'sla_breach_predictor', 'version': '1.0.0', 'pipeline_loaded': True}
+
+VALID 1 (high load, retries): 1450 rps
+POST /predict -> 200 {'prediction': 'SLA Breach Risk', 'prediction_code': 1, 'breach_probability': 0.9534}
+
+VALID 2 (calm period): 120 rps
+POST /predict -> 200 {'prediction': 'Service Stable', 'prediction_code': 0, 'breach_probability': 0.058}
+
+INVALID 1 (negative requests_per_second = -50)
+POST /predict -> 422 {'detail': [{'type': 'value_error', 'loc': ['body', 'requests_per_second'], 'msg': 'Value error, requests_per_second must not be negative (got -50.0)', 'input': -50, 'ctx': {'error': {}}}]}
+
+INVALID 2 (cpu_utilization = 150, outside 10-100)
+POST /predict -> 422 {'detail': [{'type': 'value_error', 'loc': ['body', 'cpu_utilization'], 'msg': 'Value error, cpu_utilization must be between 10 and 100 (got 150.0)', 'input': 150, 'ctx': {'error': {}}}]}

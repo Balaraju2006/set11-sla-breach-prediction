@@ -1,0 +1,43 @@
+{
+  "flow": "sla-breach-mlops-pipeline",
+  "completed_at": "2026-12-07T09:09:31.218813+00:00",
+  "generation": {
+    "v1_records": 800,
+    "v2_records": 400,
+    "v1_breach_rate": 0.375,
+    "v2_breach_rate": 0.62,
+    "splits": {
+      "v1_train": 480,
+      "v1_val": 160,
+      "v1_test": 160,
+      "v2_train": 240,
+      "v2_val": 80,
+      "v2_test": 80
+    }
+  },
+  "feature_store": {
+    "pipeline": "C:\\Users\\balar\\OneDrive\\Desktop\\4432-Mlops-Sec-3\\set11-sla-breach-prediction\\data\\feature_store\\feature_pipeline_v1.joblib",
+    "v1_train": "C:\\Users\\balar\\OneDrive\\Desktop\\4432-Mlops-Sec-3\\set11-sla-breach-prediction\\data\\feature_store\\X_v1_train.csv",
+    "v1_val": "C:\\Users\\balar\\OneDrive\\Desktop\\4432-Mlops-Sec-3\\set11-sla-breach-prediction\\data\\feature_store\\X_v1_val.csv",
+    "v1_test": "C:\\Users\\balar\\OneDrive\\Desktop\\4432-Mlops-Sec-3\\set11-sla-breach-prediction\\data\\feature_store\\X_v1_test.csv",
+    "v2_train": "C:\\Users\\balar\\OneDrive\\Desktop\\4432-Mlops-Sec-3\\set11-sla-breach-prediction\\data\\feature_store\\X_v2_train.csv",
+    "v2_val": "C:\\Users\\balar\\OneDrive\\Desktop\\4432-Mlops-Sec-3\\set11-sla-breach-prediction\\data\\feature_store\\X_v2_val.csv",
+    "v2_test": "C:\\Users\\balar\\OneDrive\\Desktop\\4432-Mlops-Sec-3\\set11-sla-breach-prediction\\data\\feature_store\\X_v2_test.csv"
+  },
+  "selected_model": "random_forest_tuned",
+  "selected_val_macro_f1": 0.78232647472035,
+  "test_final_v1_macro_f1": 0.7310228889176258,
+  "test_final_v2_macro_f1": 0.7512682048764523,
+  "test_final_pooled_macro_f1": 0.7539592760180995,
+  "smoke_test": {
+    "n": 5,
+    "output": "C:\\Users\\balar\\OneDrive\\Desktop\\4432-Mlops-Sec-3\\set11-sla-breach-prediction\\artifacts\\smoke_predictions.csv"
+  },
+  "tasks": [
+    "generate-datasets",
+    "build-feature-store",
+    "train-and-track",
+    "evaluate-locked-test",
+    "predict-smoke-test"
+  ]
+}
